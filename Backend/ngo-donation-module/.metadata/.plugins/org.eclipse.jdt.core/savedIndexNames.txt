@@ -1,4 +1,0 @@
-INDEX VERSION 1.134+C:\Users\User\Desktop\NGO_Management_System\Backend\ngo-donation-module\.metadata\.plugins\org.eclipse.jdt.core
-267346563.index
-1865797976.index
-3292045331.index
