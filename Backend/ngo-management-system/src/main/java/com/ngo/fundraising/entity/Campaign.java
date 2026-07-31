@@ -1,7 +1,11 @@
 package com.ngo.fundraising.entity;
 
+import java.math.BigDecimal;
+import java.time.LocalDate;
+
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.ngo.fundraising.entity.enums.CampaignStatus;
+
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -9,7 +13,6 @@ import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.Index;
-import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
@@ -18,11 +21,6 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
-
-import java.math.BigDecimal;
-import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.List;
 
 /**
  * Aggregate root of the Fundraising Campaign module. Represents a single
@@ -41,7 +39,7 @@ import java.util.List;
  */
 @Getter
 @Setter
-@ToString(exclude = {"donations", "qrPayment", "socialSharing"})
+@ToString(exclude = {"qrPayment", "socialSharing"})
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
@@ -51,7 +49,7 @@ import java.util.List;
                 @Index(name = "idx_campaign_status", columnList = "campaign_status"),
                 @Index(name = "idx_campaign_start_date", columnList = "start_date")
         })
-@JsonIgnoreProperties({"donations", "qrPayment", "socialSharing"})
+@JsonIgnoreProperties({"qrPayment", "socialSharing"})
 public class Campaign extends BaseEntity {
 
     @Column(name = "campaign_code", nullable = false, unique = true, length = 50)
@@ -116,10 +114,7 @@ public class Campaign extends BaseEntity {
     // Associations (child owns the campaign_id foreign key)
     // ------------------------------------------------------------------
 
-    @OneToMany(mappedBy = "campaign", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
-    @Builder.Default
-    private List<Donation> donations = new ArrayList<>();
-
+   
     @OneToOne(mappedBy = "campaign", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
     private QrPayment qrPayment;
 

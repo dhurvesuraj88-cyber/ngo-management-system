@@ -1,5 +1,14 @@
 package com.ngo.fundraising.service.impl;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.time.LocalDate;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import com.ngo.donation.entity.enums.DonationStatus;
+import com.ngo.donation.repository.DonationRepository;
 import com.ngo.fundraising.common.PageResponse;
 import com.ngo.fundraising.dto.request.CreateCampaignRequest;
 import com.ngo.fundraising.dto.request.UpdateCampaignRequest;
@@ -9,24 +18,15 @@ import com.ngo.fundraising.dto.response.CampaignStatisticsResponse;
 import com.ngo.fundraising.dto.response.GoalProgressResponse;
 import com.ngo.fundraising.entity.Campaign;
 import com.ngo.fundraising.entity.enums.CampaignStatus;
-import com.ngo.fundraising.entity.enums.PaymentStatus;
 import com.ngo.fundraising.exception.DuplicateResourceException;
 import com.ngo.fundraising.exception.ResourceNotFoundException;
 import com.ngo.fundraising.exception.ValidationException;
 import com.ngo.fundraising.mapper.CampaignMapper;
 import com.ngo.fundraising.repository.CampaignRepository;
-import com.ngo.fundraising.repository.DonationRepository;
 import com.ngo.fundraising.service.CampaignService;
 import com.ngo.fundraising.util.CampaignSpecifications;
-import lombok.RequiredArgsConstructor;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
-import java.math.BigDecimal;
-import java.math.RoundingMode;
-import java.time.LocalDate;
+import lombok.RequiredArgsConstructor;
 
 @Service
 @Transactional
@@ -59,8 +59,10 @@ public class CampaignServiceImpl implements CampaignService {
                         .doubleValue()
                 : 0.0;
 
-        long numberOfDonors = donationRepository.countByCampaignIdAndDeletedFalseAndPaymentStatus(
-                campaign.getId(), PaymentStatus.SUCCESS);
+        long numberOfDonors =
+                donationRepository.countByCampaignIdAndStatusAndDeletedFalse(
+                        campaign.getId(),
+                        DonationStatus.SUCCESS);
 
         return GoalProgressResponse.builder()
                 .campaignId(campaign.getId())
@@ -197,8 +199,10 @@ public class CampaignServiceImpl implements CampaignService {
                 ? progress.getTotalRaised().divide(BigDecimal.valueOf(totalDonations), 2, RoundingMode.HALF_UP)
                 : BigDecimal.ZERO;
 
-        BigDecimal largestDonation = donationRepository.maxSuccessfulAmountByCampaignId(campaignId);
-
+        BigDecimal largestDonation =
+                donationRepository.maxSuccessfulAmountByCampaignId(
+                        campaignId,
+                        DonationStatus.SUCCESS);
         return CampaignStatisticsResponse.builder()
                 .campaignId(campaignId)
                 .goalAmount(progress.getGoalAmount())
