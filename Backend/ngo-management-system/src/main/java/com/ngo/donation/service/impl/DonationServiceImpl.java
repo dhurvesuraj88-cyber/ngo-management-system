@@ -286,6 +286,16 @@ public class DonationServiceImpl implements DonationService {
                 ? DonationStatus.SUCCESS
                 : DonationStatus.PENDING);
 
+        if (request.getCampaignId() != null) {
+            Campaign campaign = campaignRepository.findById(request.getCampaignId())
+                    .orElseThrow(() ->
+                            ResourceNotFoundException.forEntity(
+                                    "Campaign",
+                                    request.getCampaignId()));
+
+            donation.setCampaign(campaign);
+        }
+
         donation = donationRepository.save(donation);
 
         if (request.getDonationType() == DonationType.ONLINE) {
@@ -333,6 +343,18 @@ public class DonationServiceImpl implements DonationService {
                 request.getOfflineCollection() != null);
 
         donationMapper.updateEntity(request, donation);
+
+        if (request.getCampaignId() != null) {
+            Campaign campaign = campaignRepository.findById(request.getCampaignId())
+                    .orElseThrow(() ->
+                            ResourceNotFoundException.forEntity(
+                                    "Campaign",
+                                    request.getCampaignId()));
+
+            donation.setCampaign(campaign);
+        } else {
+            donation.setCampaign(null);
+        }
 
         if (donationType == DonationType.ONLINE && request.getOnlinePayment() != null) {
 

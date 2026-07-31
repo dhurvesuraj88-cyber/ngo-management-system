@@ -132,10 +132,10 @@ public interface DonationRepository
     List<Object[]> findCategoryWiseReport(@Param("ngoId") Long ngoId, @Param("status") DonationStatus status,
                                           @Param("fromDate") LocalDate fromDate, @Param("toDate") LocalDate toDate);
 
-    @Query("SELECT COALESCE(d.campaign, 'Uncategorized'), SUM(d.amount), COUNT(d) FROM Donation d " +
+    @Query("SELECT COALESCE(d.campaign.campaignName, 'Uncategorized'), SUM(d.amount), COUNT(d) FROM Donation d " +
             "WHERE d.ngo.id = :ngoId AND d.deleted = false AND d.status = :status " +
             "AND d.donationDate BETWEEN :fromDate AND :toDate " +
-            "GROUP BY d.campaign ORDER BY SUM(d.amount) DESC")
+            "GROUP BY d.campaign.campaignName ORDER BY SUM(d.amount) DESC")
     List<Object[]> findCampaignWiseReport(@Param("ngoId") Long ngoId, @Param("status") DonationStatus status,
                                          @Param("fromDate") LocalDate fromDate, @Param("toDate") LocalDate toDate);
 

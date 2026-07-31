@@ -115,7 +115,12 @@ public class DonationMapper {
                 .amount(entity.getAmount())
                 .currency(entity.getCurrency())
                 .purpose(entity.getPurpose())
-                .campaign(
+                .campaignId(
+                	    entity.getCampaign() != null
+                	        ? entity.getCampaign().getId()
+                	        : null
+                	)
+                .campaignName(
                 	    entity.getCampaign() != null
                 	        ? entity.getCampaign().getCampaignName()
                 	        : null

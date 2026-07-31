@@ -114,7 +114,7 @@ public class Donation extends BaseEntity {
 
    
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "campaign_id")
+    @JoinColumn(name = "campaign_id" , nullable = true)
     private Campaign campaign;
 
     @Column(name = "project", length = 255)

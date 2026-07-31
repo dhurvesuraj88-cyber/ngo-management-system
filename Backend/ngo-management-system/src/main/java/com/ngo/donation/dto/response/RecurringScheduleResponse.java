@@ -41,6 +41,9 @@ public class RecurringScheduleResponse {
     private String purpose;
 
     private Long campaignId;
+
+    private String campaignName;
+
     private DonationCategory category;
 
     private String customCategoryName;

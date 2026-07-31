@@ -71,7 +71,6 @@ public class CreateDonationRequest {
 
     private String purpose;
 
-    //private String campaign;
     private Long campaignId;
 
     private String project;

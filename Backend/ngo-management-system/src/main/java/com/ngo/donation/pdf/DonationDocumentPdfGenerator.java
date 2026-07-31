@@ -48,7 +48,9 @@ public class DonationDocumentPdfGenerator {
                         .labelValue("Amount", donation.getCurrency() + " " + donation.getAmount())
                         .labelValue("Purpose", donation.getPurpose())
                         .labelValue("Category", donation.getCategory().name())
-                        .labelValue("Campaign", donation.getCampaign())
+                        .labelValue("Campaign", donation.getCampaign() != null
+                                ? donation.getCampaign().getCampaignName()
+                                : "-")
                         .labelValue("Mode", donation.getMode().name())
                         .blankLine()
                         .paragraph("This receipt acknowledges the above donation with gratitude.");

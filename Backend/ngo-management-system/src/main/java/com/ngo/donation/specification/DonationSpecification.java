@@ -52,9 +52,8 @@ public final class DonationSpecification {
                 predicates.add(cb.equal(cb.upper(root.get("panNumber")), request.getPanNumber().toUpperCase()));
             }
 
-            if (request.getCampaign() != null && !request.getCampaign().isBlank()) {
-                predicates.add(cb.like(cb.lower(root.get("campaign")),
-                        "%" + request.getCampaign().toLowerCase() + "%"));
+            if (request.getCampaignId() != null) {
+                predicates.add(cb.equal(root.get("campaign").get("id"), request.getCampaignId()));
             }
 
             if (request.getProject() != null && !request.getProject().isBlank()) {

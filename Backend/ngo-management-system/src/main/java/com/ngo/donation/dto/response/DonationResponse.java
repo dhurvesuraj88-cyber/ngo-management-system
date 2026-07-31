@@ -56,7 +56,9 @@ public class DonationResponse {
 
     private String purpose;
 
-    private String campaign;
+    private Long campaignId;
+
+    private String campaignName;
 
     private String project;
 

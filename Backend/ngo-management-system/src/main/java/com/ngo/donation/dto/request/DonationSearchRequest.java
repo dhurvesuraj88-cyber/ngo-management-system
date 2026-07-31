@@ -36,7 +36,7 @@ public class DonationSearchRequest {
 
     private String panNumber;
 
-    private String campaign;
+    private Long campaignId;
 
     private String project;
 
