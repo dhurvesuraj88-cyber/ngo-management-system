@@ -1,0 +1,6 @@
+package com.ngo.accounting.enums;
+
+public enum EntryType {
+    DEBIT,
+    CREDIT
+}
