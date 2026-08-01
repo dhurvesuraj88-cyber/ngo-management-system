@@ -1,0 +1,140 @@
+.stories-section {
+  background-color: #f8fafc;
+}
+
+.stories-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.story-card {
+  display: grid;
+  grid-template-columns: 1fr;
+  background: #ffffff;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-md);
+}
+
+@media (min-width: 992px) {
+  .story-card {
+    grid-template-columns: 0.8fr 1.2fr;
+  }
+}
+
+.story-img-column {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+}
+
+.story-img-column img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.story-tag-badge {
+  position: absolute;
+  top: 1.25rem;
+  left: 1.25rem;
+  background: var(--secondary);
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 800;
+  padding: 0.3rem 0.8rem;
+  border-radius: var(--radius-full);
+}
+
+.story-info-column {
+  padding: 2.25rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.story-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.story-header-row h3 {
+  font-size: 1.5rem;
+  color: var(--text-dark);
+}
+
+.story-location {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.before-after-toggle {
+  display: flex;
+  background: #f1f5f9;
+  border-radius: var(--radius-full);
+  padding: 3px;
+}
+
+.ba-btn {
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-full);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: transparent;
+  transition: var(--transition);
+}
+
+.ba-btn.active {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.story-narrative-text {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+  margin-bottom: 1.5rem;
+}
+
+.ba-status-box {
+  border-radius: var(--radius-md);
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.75rem;
+  transition: var(--transition);
+}
+
+.before-box {
+  background: #fef2f2;
+  border-left: 4px solid #ef4444;
+  color: #991b1b;
+}
+
+.after-box {
+  background: var(--primary-light);
+  border-left: 4px solid var(--primary);
+  color: var(--primary-hover);
+}
+
+.ba-status-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  margin-bottom: 0.35rem;
+}
+
+.ba-status-box p {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  font-weight: 600;
+}

@@ -1,0 +1,40 @@
+/* SANWAAD REHABILITATION CENTRE Master Layout CSS */
+
+.sanwaad-portal-layout {
+  min-height: 100vh;
+  background-color: #f1f5f9;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  display: flex;
+  color: #1e293b;
+  overflow-x: hidden;
+}
+
+.portal-main-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  transition: margin-left 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sanwaad-portal-layout.sidebar-expanded .portal-main-wrapper {
+  margin-left: 285px;
+}
+
+.sanwaad-portal-layout.sidebar-collapsed .portal-main-wrapper {
+  margin-left: 0;
+}
+
+.portal-content-body {
+  flex: 1;
+  padding: 24px;
+  max-width: 1600px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+@media (max-width: 992px) {
+  .sanwaad-portal-layout.sidebar-expanded .portal-main-wrapper {
+    margin-left: 0;
+  }
+}

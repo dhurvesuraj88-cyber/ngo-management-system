@@ -1,0 +1,39 @@
+.volunteer-modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 620px;
+  background: #ffffff;
+  border-radius: var(--radius-lg);
+  padding: 2.5rem;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.volunteer-badge {
+  background: var(--primary-light) !important;
+  color: var(--primary) !important;
+}
+
+.volunteer-form select,
+.volunteer-form textarea {
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-light);
+  font-size: 0.95rem;
+  font-family: var(--font-body);
+  outline: none;
+  transition: var(--transition);
+  width: 100%;
+}
+
+.volunteer-form select:focus,
+.volunteer-form textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-light);
+}
+
+.volunteer-success-box {
+  text-align: center;
+  padding: 1.5rem 0;
+}
