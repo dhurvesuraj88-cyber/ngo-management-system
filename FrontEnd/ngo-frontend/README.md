@@ -1,68 +1,16 @@
-# NGO Management Portal — Frontend
+# React + Vite
 
-React 18 + Vite frontend for the NGO Profile Spring Boot backend
-(`/api/ngos`).
+This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
-## Setup
+Currently, two official plugins are available:
 
-```bash
-npm install
-npm run dev
-```
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-Make sure the Spring Boot backend is running on `localhost:8080` first.
-Vite's dev server proxies every `/api/*` request straight through to it
-(see `vite.config.js`) — the backend has no CORS configuration, so this
-avoids needing one.
+## React Compiler
 
-## What's built
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-All 13 requested pages, routed under `src/routes/AppRoutes.jsx`:
+## Expanding the Oxlint configuration
 
-| Page | Route |
-|---|---|
-| Login (UI only — no backend auth endpoint exists) | `/login` |
-| Dashboard | `/` |
-| NGO List | `/ngos` |
-| Create NGO | `/ngos/new` |
-| Edit NGO | `/ngos/:ngoId/edit` |
-| NGO Details (tabs, complete profile) | `/ngos/:ngoId` |
-| Registration | `/ngos/:ngoId/registration/edit` |
-| Tax Details (PAN/GST) | `/ngos/:ngoId/tax-details/edit` |
-| Tax Exemption (12A/80G) | `/ngos/:ngoId/tax-exemption/edit` |
-| FCRA | `/ngos/:ngoId/fcra/edit` |
-| Bank Accounts | `/ngos/:ngoId/bank-accounts` (+ `/new`, `/:accountId/edit`) |
-| Branches | `/ngos/:ngoId/branches` (+ `/new`, `/:branchId/edit`) |
-
-Registration/Tax Details/Tax Exemption/FCRA are 1:1 child resources with no
-delete or list endpoint on the backend, so each is a single create-or-update
-form (see `src/hooks/useSingletonChildResource.js`). Bank Accounts and
-Branches are 1:many with full CRUD.
-
-## Folder structure
-
-```
-src/
-  components/common/   # FormField, TextInput, Select, DatePicker, SwitchInput,
-                        # DataTable, DetailRow, ConfirmDialog, Loader, EmptyState
-  layouts/              # DashboardLayout (sidebar + app bar)
-  pages/                # one file per route
-  services/             # axiosInstance.js + one service file per backend resource
-  hooks/                # useSingletonChildResource
-  routes/               # routePaths.js (constants + buildRoute helpers), AppRoutes.jsx
-  theme/                # MUI theme
-  utils/                # enums.js — mirrors backend enums exactly
-```
-
-## Notes
-
-- `src/services/axiosInstance.js` normalizes backend errors: success responses
-  are raw DTOs, but errors come back as `{ success:false, message, errors[] }`
-  (from `GlobalExceptionHandler`) — every failed call rejects with a
-  consistent `{ message, errors, status }` shape.
-- The Dashboard's counts (NGOs, branches, bank accounts, registrations, tax
-  details, active FCRA) are computed client-side from `getAllNgos()` +
-  `getCompleteProfile()` per NGO, since the backend has no aggregate/summary
-  endpoint.
-- Every build in this project was verified with `npm run build` before
-  delivery.
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
